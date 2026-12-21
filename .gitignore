@@ -1,0 +1,10 @@
+# Secrets und lokale Umgebung
+.env
+.env.*
+
+# Abhängigkeiten und Builds
+node_modules/
+dist/
+
+# Betriebssystem
+.DS_Store
