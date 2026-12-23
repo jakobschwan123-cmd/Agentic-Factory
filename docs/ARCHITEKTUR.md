@@ -29,7 +29,7 @@ Dieselben Ideen tauchen auf zwei Ebenen auf:
 | Was | Claude Code in diesem Repo | Software, die Tickets eigenständig bearbeitet |
 | Tickets | Markdown in `tickets/` | zuerst dasselbe Markdown-Format, später Jira oder GitHub Issues |
 | Orchestrator | Opus 5.5 in der Claude-Code-Session | Workflow-Engine (B05), deterministischer Code |
-| Modellwahl | Subagents je Schwierigkeit | Modell-Routing (B08) |
+| Modellwahl | Modell beim Aufruf des Subagents, nach Schwierigkeit | Modell-Routing (B08) |
 | Auslöser | ich, im Chat | Trigger (B03) |
 
 Ebene 1 ist der Prototyp von Ebene 2. Je weiter die Factory wächst, desto mehr Arbeit aus Ebene 1 übernimmt sie. Am Ende bearbeitet sie ihre eigenen Tickets.
@@ -134,7 +134,7 @@ Für jeden Baustein: Aufgabe, Abgrenzung, Optionen mit Empfehlung für den Start
 
 **Aufgabe:** das Repo als gemeinsamer Arbeitsplatz für mich, andere Menschen und Agents. Zugleich Ebene 1 der Factory: Opus 5.5 orchestriert in Claude Code, Subagents setzen nach Schwierigkeit um.
 
-**Bestandteile:** `BOARD.md` (Stand), `tickets/` (eine Datei pro Ticket), `AGENTS.md` und `CLAUDE.md` (Regeln), `docs/TICKETS.md` (Format, Schwierigkeit, Modelle, Lernmodus), `docs/adr/` (Entscheidungen), später `.claude/agents/` (Subagents je Modellstufe) und `.claude/skills/`.
+**Bestandteile:** `BOARD.md` (Stand), `tickets/` (eine Datei pro Ticket), `AGENTS.md` und `CLAUDE.md` (Regeln), `docs/TICKETS.md` (Format, Schwierigkeit, Modelle, Lernmodus), `docs/adr/` (Entscheidungen), `.claude/agents/` (Subagents `implementer` und `reviewer`), später `.claude/skills/`.
 
 | Option für die Ticket-Ablage | Stärken | Schwächen |
 |---|---|---|

@@ -25,15 +25,15 @@ Entscheidungen von Jakob, 2026-12-23:
 
 - **Nach Rolle, nicht nach Modellstufe:** Jede Regel steht nur einmal. Der Orchestrator gibt das Modell beim Aufruf nach `difficulty` mit. Eskalation heißt: gleicher Agent, größeres Modell.
 - **Der Orchestrator committet:** Subagents lassen Änderungen im Arbeitsverzeichnis liegen. In die Historie kommt nur Geprüftes.
-- **Aufteilung im Pair:** Jakob schreibt die Prüfregeln des Reviewers, Claude das Gerüst und den Test. Deshalb `model: opus` trotz Schwierigkeit 2: Das Pair läuft in der Hauptsession.
+- **Aufteilung im Pair:** Jakob legt die Prüfregeln des Reviewers fest, Claude schreibt das Gerüst und testet. Deshalb `model: opus` trotz Schwierigkeit 2: Das Pair läuft in der Hauptsession.
 
 ## Akzeptanzkriterien
 
-- [ ] `.claude/agents/implementer.md`: Standardmodell Haiku, bleibt im Scope, committet nicht, meldet Ergebnis und Unsicherheiten zurück
-- [ ] `.claude/agents/reviewer.md`: Standardmodell Sonnet, ohne Edit und Write, Prüfregeln von Jakob geschrieben
-- [ ] Test Reviewer: Er findet in einem Probe-Diff alle absichtlich eingebauten Fehler und gibt einen sauberen Diff frei
-- [ ] Test Implementer: Er erledigt einen Probeauftrag, ohne zu committen; das Modell lässt sich beim Aufruf überschreiben
-- [ ] `CLAUDE.md` und `docs/ARCHITEKTUR.md` beschreiben den Aufruf nach Rolle
+- [x] `.claude/agents/implementer.md`: Standardmodell Haiku, bleibt im Scope, committet nicht, meldet Ergebnis und Unsicherheiten zurück
+- [ ] `.claude/agents/reviewer.md`: Standardmodell Sonnet, ohne Edit und Write, Prüfregeln nach Jakobs Entscheidungen
+- [x] Test Reviewer: Er findet in einem Probe-Diff alle absichtlich eingebauten Fehler und gibt einen sauberen Diff frei
+- [x] Test Implementer: Er erledigt einen Probeauftrag, ohne zu committen; das Modell lässt sich beim Aufruf überschreiben
+- [x] `CLAUDE.md` und `docs/ARCHITEKTUR.md` beschreiben den Aufruf nach Rolle
 
 ## Lernziel
 
@@ -42,3 +42,5 @@ Wie Claude Code Subagents lädt, was ein Subagent beim Start weiß und was nicht
 ## Log
 
 - 2026-12-23 · angelegt, mit Jakob zugeschnitten
+- 2026-12-23 · Aufteilung angepasst: Jakob hat vier Review-Fälle entschieden (Scope, Tests, Kleinigkeiten, Ticketfehler), Opus 5.6 hat daraus die Prüfregeln formuliert. Neu ist das dritte Urteil `Ticket klären`.
+- 2026-12-23 · Test in Wegwerf-Kopien des Repos mit einem Probe-Ticket. Reviewer (Sonnet 5.6): fehlerhafter Diff `zurück` mit allen eingebauten Fehlern, sauberer Diff `freigegeben`, widersprüchliches Ticket `Ticket klären`. Implementer: einmal Haiku 5.5 als Standard, einmal Sonnet 5.6 beim Aufruf; beide erfüllen das Ticket und committen nichts. Der erste Reviewer-Durchlauf war ungültig, weil die Session noch die alte Fassung von `reviewer.md` geladen hatte.
