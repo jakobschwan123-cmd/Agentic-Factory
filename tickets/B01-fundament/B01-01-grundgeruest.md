@@ -8,7 +8,7 @@ mode: pair
 model: opus
 depends_on: []
 owner: agent:opus
-mr: ""
+pr: ""
 ---
 
 # B01-01 · Grundgerüst aus Architektur, Ticket-System und Regeln anlegen

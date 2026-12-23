@@ -10,7 +10,7 @@ etappe: "2, 5"
 
 Macht aus allem, was Arbeit auslösen kann, ein einheitliches `FactoryEvent`. Danach ist egal, woher es kam.
 
-- **Architektur:** [ARCHITEKTUR.md, Abschnitt B03](../../docs/ARCHITEKTUR.md#b03-trigger-events)
+- **Architektur:** [ARCHITEKTUR.md, Abschnitt B03](../../docs/ARCHITEKTUR.md#b03-trigger--events)
 - **Verträge:** `FactoryEvent` in [SCHNITTSTELLEN.md](../../docs/SCHNITTSTELLEN.md)
 - **Hängt ab von:** B02
 

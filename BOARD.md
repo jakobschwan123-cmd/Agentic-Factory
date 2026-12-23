@@ -12,7 +12,7 @@ Statuswerte wie in den Tickets: `backlog` · `refine` · `ready` · `in-progress
 | 1 | Erster Skill: refine im Chat | backlog |
 | 2 | Ohne Chat: refine als Skript mit Metriken | backlog |
 | 3 | Gesteuert: Dispatcher, Workflows, Modell-Routing | backlog |
-| 4 | GitLab: MRs und Feedback | backlog |
+| 4 | GitHub: PRs und Feedback | backlog |
 | 5 | Ohne Laptop: Trigger und Locks | backlog |
 | 6 | Lernen: Auswertung, Loop A und B | backlog |
 | 7 | Optional: Jira, Oberfläche, Factory baut Factory | backlog |
@@ -49,3 +49,4 @@ Nächster Schritt: B01-02 umsetzen und reviewen, dann B01 gemeinsam weiter in Ti
 | ADR | Titel | Status |
 |---|---|---|
 | [0001](docs/adr/0001-tickets-als-markdown.md) | Tickets als Markdown-Dateien im Repo | vorgeschlagen |
+| [0002](docs/adr/0002-github-als-code-host.md) | GitHub als Code-Host | vorgeschlagen |

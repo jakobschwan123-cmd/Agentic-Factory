@@ -24,9 +24,9 @@ Macht aus Läufen Verbesserungsvorschläge, ohne die Factory zur Laufzeit zu ver
 
 Noch nicht angelegt. Wir machen gemeinsam Tickets mit Schwierigkeit, Modus und Modell daraus.
 
-- Loop A: Learnings-Abschnitt am Ende jedes Laufs, im MR · Schwierigkeit 2 · pair
+- Loop A: Learnings-Abschnitt am Ende jedes Laufs, im PR · Schwierigkeit 2 · pair
 - Loop B: regelmäßige Auswertung mit Lärmbudget, höchstens 3 Tickets · 4 · pair
-- „Kein Self-Tuning“ absichern: Skills und Konfiguration nur per MR änderbar · 2 · selbst
+- „Kein Self-Tuning“ absichern: Skills und Konfiguration nur per PR änderbar · 2 · selbst
 
 ## Verständnis-Check
 

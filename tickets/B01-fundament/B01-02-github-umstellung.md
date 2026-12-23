@@ -8,7 +8,7 @@ mode: agent
 model: haiku
 depends_on: [B01-01]
 owner: agent:haiku
-mr: "https://github.com/jakobschwan123-cmd/Agentic-Factory/pull/1"
+pr: "https://github.com/jakobschwan123-cmd/Agentic-Factory/pull/1"
 ---
 
 # B01-02 · Doku von GitLab auf GitHub umstellen

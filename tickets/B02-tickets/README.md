@@ -8,9 +8,9 @@ etappe: "1-2"
 
 # B02 · Ticket-Modell & Quellen
 
-Ein einheitliches Ticket-Modell für den Kern. Adapter lesen Tickets aus einer Quelle und schreiben Änderungen zurück, zuerst aus Markdown, später aus Jira oder GitLab Issues.
+Ein einheitliches Ticket-Modell für den Kern. Adapter lesen Tickets aus einer Quelle und schreiben Änderungen zurück, zuerst aus Markdown, später aus Jira oder GitHub Issues.
 
-- **Architektur:** [ARCHITEKTUR.md, Abschnitt B02](../../docs/ARCHITEKTUR.md#b02-ticket-modell-quellen)
+- **Architektur:** [ARCHITEKTUR.md, Abschnitt B02](../../docs/ARCHITEKTUR.md#b02-ticket-modell--quellen)
 - **Verträge:** `Ticket`, `TicketStatus`, `SubtaskDraft`, `TicketSource` in [SCHNITTSTELLEN.md](../../docs/SCHNITTSTELLEN.md)
 - **Hängt ab von:** B01 (Ticket-Format)
 
@@ -28,7 +28,7 @@ Noch nicht angelegt. Wir machen gemeinsam Tickets mit Schwierigkeit, Modus und M
 - Markdown-Adapter: Frontmatter lesen und schreiben · 3 · pair
 - Sub-Tasks als neue Ticket-Dateien anlegen · 2 · agent
 - Tests mit Beispiel-Tickets · 2 · agent
-- Spike: Was bräuchte ein Jira- oder GitLab-Issue-Adapter? · 3 · pair · später
+- Spike: Was bräuchte ein Jira- oder GitHub-Issue-Adapter? · 3 · pair · später
 
 ## Verständnis-Check
 

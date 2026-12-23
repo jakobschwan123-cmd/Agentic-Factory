@@ -12,7 +12,7 @@ Führt Workflows als feste Folge von Steps aus, mit Schleifen, Limits, Abbruch u
 
 - **Architektur:** [ARCHITEKTUR.md, Abschnitt B05](../../docs/ARCHITEKTUR.md#b05-workflow-engine)
 - **Verträge:** `Step`, `RunContext`, `Workflow`, `WorkflowResult` in [SCHNITTSTELLEN.md](../../docs/SCHNITTSTELLEN.md)
-- **Hängt ab von:** B02, B07, B08, B10; für MRs B11
+- **Hängt ab von:** B02, B07, B08, B10; für PRs B11
 
 ## Tickets
 
@@ -28,7 +28,7 @@ Noch nicht angelegt. Wir machen gemeinsam Tickets mit Schwierigkeit, Modus und M
 - Workflow refine: context → refine → prüfen → Sub-Tasks schreiben · 3 · pair
 - Workflow implement mit beiden Review-Schleifen und Limits · 4 · selbst
 - Abbruchpfade und Ergebnis `needs-human` · 3 · selbst
-- Workflow feedback: MR-Kommentar → Commit oder Antwort (Etappe 4) · 3 · pair
+- Workflow feedback: PR-Kommentar → Commit oder Antwort (Etappe 4) · 3 · pair
 
 ## Verständnis-Check
 

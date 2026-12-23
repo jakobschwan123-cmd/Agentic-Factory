@@ -1,8 +1,8 @@
 # Architektur der Agent Factory
 
-Stand: 20.12.2026 · Entwurf v0.1 · Jakob Schwan mit Claude
+Stand: 23.12.2026 · Entwurf v0.1 · Jakob Schwan mit Claude
 
-Die Factory besteht aus 13 Bausteinen in fünf Schichten. Tickets und Trigger liefern Arbeit, deterministischer Code entscheidet, Agenten führen aus, GitLab nimmt die Ergebnisse auf, und Metriken machen das Ganze lernfähig. Dieses Dokument ist die Landkarte: Tickets verweisen auf die Abschnitte hier, die Verträge zwischen den Bausteinen stehen in [SCHNITTSTELLEN.md](SCHNITTSTELLEN.md), Entscheidungen landen als ADR in [adr/](adr/).
+Die Factory besteht aus 13 Bausteinen in fünf Schichten. Tickets und Trigger liefern Arbeit, deterministischer Code entscheidet, Agenten führen aus, GitHub nimmt die Ergebnisse auf, und Metriken machen das Ganze lernfähig. Dieses Dokument ist die Landkarte: Tickets verweisen auf die Abschnitte hier, die Verträge zwischen den Bausteinen stehen in [SCHNITTSTELLEN.md](SCHNITTSTELLEN.md), Entscheidungen landen als ADR in [adr/](adr/).
 
 ## 1. Ziel und Leitplanken
 
@@ -11,9 +11,9 @@ Die Factory besteht aus 13 Bausteinen in fünf Schichten. Tickets und Trigger li
 **Leitplanken**
 
 1. **Deterministisch, wo möglich.** Code entscheidet, *wann* etwas passiert und *wie oft*. Das Modell entscheidet nur, *wie* eine Aufgabe gelöst wird. Routing, Schleifen, Limits und Locks sind normaler, testbarer Code.
-2. **Der Mensch merged.** Die Factory schlägt vor: Sub-Tasks, MRs, Kommentare. Entscheidungen, Approvals und Merges bleiben beim Menschen.
+2. **Der Mensch merged.** Die Factory schlägt vor: Sub-Tasks, PRs, Kommentare. Entscheidungen, Approvals und Merges bleiben beim Menschen.
 3. **Bausteine vor Orchestrierung.** Jeder Baustein läuft und ist getestet, bevor er mit anderen verdrahtet wird.
-4. **Ports und Adapter.** Der Kern kennt nur Schnittstellen. Markdown, Jira, GitLab und Claude sind austauschbare Adapter.
+4. **Ports und Adapter.** Der Kern kennt nur Schnittstellen. Markdown, Jira, GitHub und Claude sind austauschbare Adapter.
 5. **Messbar ab dem ersten Lauf.** Jede Agenten-Runde hinterlässt Modell, Kosten, Turns, Dauer und Ergebnis.
 6. **Kein Self-Tuning zur Laufzeit.** Die Factory verbessert sich nur über reviewbare Diffs oder Tickets.
 7. **Verständnis vor Tempo.** Kernstücke baue ich selbst. Delegiert wird nur, was ich danach erklären kann.
@@ -27,7 +27,7 @@ Dieselben Ideen tauchen auf zwei Ebenen auf:
 | | Ebene 1: wie ich die Factory baue | Ebene 2: die Factory selbst |
 |---|---|---|
 | Was | Claude Code in diesem Repo | Software, die Tickets eigenständig bearbeitet |
-| Tickets | Markdown in `tickets/` | zuerst dasselbe Markdown-Format, später Jira oder GitLab Issues |
+| Tickets | Markdown in `tickets/` | zuerst dasselbe Markdown-Format, später Jira oder GitHub Issues |
 | Orchestrator | Opus 5.5 in der Claude-Code-Session | Workflow-Engine (B05), deterministischer Code |
 | Modellwahl | Subagents je Schwierigkeit | Modell-Routing (B08) |
 | Auslöser | ich, im Chat | Trigger (B03) |
@@ -59,7 +59,7 @@ flowchart TB
     end
 
     subgraph ausgang[Ausgang]
-        B11[B11 Code-Host GitLab]
+        B11[B11 Code-Host GitHub]
     end
 
     subgraph lernen[Lernen]
@@ -79,8 +79,8 @@ flowchart TB
     B10 --> B07
     B07 -->|AgentResult| B05
     B05 -->|Sub-Tasks, Status| B02
-    B05 -->|Branch, MR| B11
-    B11 -->|MR zum Review| human
+    B05 -->|Branch, PR| B11
+    B11 -->|PR zum Review| human
     B05 -->|RunRecord| B12
     B12 --> B13
     B13 -->|höchstens 3 Tickets| B02
@@ -91,7 +91,7 @@ B01 liegt unter allem: Repo, Ticket-System und Regeln für Menschen und Agents.
 | Baustein | Aufgabe in einem Satz | Etappe |
 |---|---|---|
 | B01 Fundament & Projektsteuerung | Repo, Ticket-System und Regeln für Menschen und Agents | 0 |
-| B02 Ticket-Modell & Quellen | Einheitliches Ticket-Modell, Adapter für Markdown, später Jira oder GitLab | 1–2 |
+| B02 Ticket-Modell & Quellen | Einheitliches Ticket-Modell, Adapter für Markdown, später Jira oder GitHub Issues | 1–2 |
 | B03 Trigger & Events | Macht aus „etwas ist passiert“ ein einheitliches Event | 2, 5 |
 | B04 Dispatcher | Entscheidet ohne KI, welcher Workflow läuft, oder keiner | 3 |
 | B05 Workflow-Engine | Führt Workflows als feste Folge von Steps aus, mit Schleifen und Limits | 3 |
@@ -100,7 +100,7 @@ B01 liegt unter allem: Repo, Ticket-System und Regeln für Menschen und Agents.
 | B08 Modell-Routing & Kosten | Wählt Modell, Effort und Budget je Step und Schwierigkeit | 3 |
 | B09 Skills & Agent-Definitionen | Das Fachwissen: wie refine, implement, review und feedback ablaufen | 1 |
 | B10 Arbeitsumgebung | Isolierter Arbeitsplatz für den Agenten | 2, 4 |
-| B11 Code-Host-Anbindung | Branches, MRs und Kommentare in GitLab | 4 |
+| B11 Code-Host-Anbindung | Branches, PRs und Kommentare in GitHub | 4 |
 | B12 Beobachtung & Metriken | Zeichnet jede Runde auf: Kosten, Turns, Ergebnis | 2, 6 |
 | B13 Lernschleifen | Macht aus vielen Läufen Verbesserungsvorschläge | 6 |
 
@@ -119,9 +119,9 @@ Beispiel: das Ticket `PG-01` „Coupons bekommen einen Mindestbestellwert“. Es
 6. **Ich** prüfe die Sub-Tasks und gebe frei: `status: in-progress`, `owner: factory`. Der Workflow implement startet:
    - Arbeitsplatz anlegen (B10), Modell je Sub-Task nach Schwierigkeit wählen (B08).
    - Je Sub-Task Implement ⇄ Review, bis es passt (höchstens 2 Durchläufe).
-   - Für den ganzen MR Final Review ⇄ Fixup (höchstens 3 Durchläufe), dann Cleanup der Commit-History.
-   - **B11** pusht den Branch und öffnet einen MR. Status `review`.
-7. **Ich** reviewe den MR und kommentiere. Der Workflow feedback arbeitet Kommentare als Commit ein oder beantwortet Fragen.
+   - Für den ganzen PR Final Review ⇄ Fixup (höchstens 3 Durchläufe), dann Cleanup der Commit-History.
+   - **B11** pusht den Branch und öffnet einen PR. Status `review`.
+7. **Ich** reviewe den PR und kommentiere. Der Workflow feedback arbeitet Kommentare als Commit ein oder beantwortet Fragen.
 8. **Ich** merge. Status `done`. **B13** hält Learnings fest (Loop A) und wertet regelmäßig viele Läufe aus (Loop B).
 
 Jeder Step startet durch eine Aktion von mir. Ob später einzelne Übergänge automatisch laufen dürfen, ist eine offene Entscheidung (Abschnitt 7).
@@ -140,7 +140,7 @@ Für jeden Baustein: Aufgabe, Abgrenzung, Optionen mit Empfehlung für den Start
 |---|---|---|
 | Eine Markdown-Datei mit allen Tickets | maximal einfach | Merge-Konflikte bei parallelen Agents, keine Historie pro Ticket |
 | **Index plus eine Datei pro Ticket** (vorgeschlagen, ADR-0001) | parallel bearbeitbar, maschinenlesbar, Historie pro Ticket | Index muss gepflegt werden, später per Skript |
-| GitLab Issues | Labels, Boards, Webhooks | außerhalb des Repos, für Agents umständlicher |
+| GitHub Issues | Labels, Boards, Webhooks | außerhalb des Repos, für Agents umständlicher |
 | Jira | Unternehmensstandard | Setup und Service-User nötig |
 
 **Handschrift:** Das Ticket-Format ist zugleich das erste Eingabeformat der Factory (B02). Wer es gut entwirft, spart sich später einen Adapter.
@@ -156,7 +156,7 @@ Für jeden Baustein: Aufgabe, Abgrenzung, Optionen mit Empfehlung für den Start
 | Option | Stärken | Schwächen |
 |---|---|---|
 | **Markdown im Repo** (Start) | kein Setup, versioniert, dasselbe Format wie unsere Tickets | keine Benachrichtigungen, Statuswechsel nur per Commit |
-| GitLab Issues | nah am Code, Labels, Webhooks | API-Zugriff und Token nötig |
+| GitHub Issues | nah am Code, Labels, Webhooks | API-Zugriff und Token nötig |
 | Jira | dort, wo Fachbereiche arbeiten | Service-User, Feld-Mapping, Automation-Regeln |
 
 **Empfehlung:** Markdown zuerst. Den Port so schneiden, dass Jira später nur ein weiterer Adapter ist.
@@ -192,7 +192,7 @@ Hier gibt es am meisten Spielraum für eigene Wege:
 **Regeln für den Start**
 
 - Loop-Prevention: Events, die die Factory selbst ausgelöst hat, werden übersprungen.
-- Zuordnung: `refine` → Workflow refine; `in-progress` mit `owner: factory` → Workflow implement; Kommentar auf einem Factory-MR → Workflow feedback.
+- Zuordnung: `refine` → Workflow refine; `in-progress` mit `owner: factory` → Workflow implement; Kommentar auf einem Factory-PR → Workflow feedback.
 - Läuft für das Ticket schon ein Lauf (Lock), wird übersprungen.
 - Fail closed: Ist etwas unklar, wird übersprungen, immer mit Begründung.
 
@@ -207,7 +207,7 @@ Hier gibt es am meisten Spielraum für eigene Wege:
 | Workflow | Steps |
 |---|---|
 | refine | context → refine → Antwort prüfen → Sub-Tasks schreiben |
-| implement | je Sub-Task Implement ⇄ Review (max. 2) → Final Review ⇄ Fixup (max. 3) → Cleanup → MR |
+| implement | je Sub-Task Implement ⇄ Review (max. 2) → Final Review ⇄ Fixup (max. 3) → Cleanup → PR |
 | feedback | Kommentar lesen → Änderung committen oder Frage beantworten |
 | capture-learnings | nach einem Lauf festhalten, was die Arbeit erschwert hat (Etappe 6) |
 
@@ -226,14 +226,14 @@ Hier gibt es am meisten Spielraum für eigene Wege:
 
 **Aufgabe:** wissen, wo jedes Ticket steht (Status, laufender Lauf, Versuche je Step), und verhindern, dass zwei Läufe dasselbe Ticket bearbeiten.
 
-**Warum ein eigener Baustein:** Läuft die Factory in CI-Pipelines, lassen sich Läufe oft nur grob serialisieren, nicht sauber pro Ticket. Deshalb braucht es einen eigenen Lock pro Ticket und MR.
+**Warum ein eigener Baustein:** Läuft die Factory in CI-Pipelines, lassen sich Läufe oft nur grob serialisieren, nicht sauber pro Ticket. Deshalb braucht es einen eigenen Lock pro Ticket und PR.
 
 | Option | Stärken | Schwächen |
 |---|---|---|
 | **Zustand im Ticket plus Lockdatei** (lokal) | nichts zu betreiben | funktioniert nur auf einem Rechner |
 | SQLite | einfach und atomar | nur ein Host |
 | Postgres oder Redis | mehrere Worker, echte Locks | muss betrieben werden |
-| GitLab-Labels als Lock | kein eigener Speicher | nicht atomar, Race Conditions |
+| GitHub-Labels als Lock | kein eigener Speicher | nicht atomar, Race Conditions |
 
 **Empfehlung:** Zustand im Ticket plus Lockdatei bis Etappe 4, ab dem Dienst in Etappe 5 eine Datenbank. Locks haben immer eine Ablaufzeit (TTL), damit abgestürzte Läufe nicht ewig blockieren.
 
@@ -303,7 +303,7 @@ Hier gibt es am meisten Spielraum für eigene Wege:
 |---|---|---|
 | **git worktree lokal** (Etappe 2–3) | sofort da, schnell | keine echte Isolation |
 | DevContainer oder Docker (Etappe 4) | reproduzierbar; im Container darf der Agent mehr | Setup, Build-Zeit |
-| CI-Job auf einem GitLab-Runner | läuft ohne Laptop | Build pro Lauf, Runner nötig |
+| CI-Job auf einem GitHub-Actions-Runner | läuft ohne Laptop | Build pro Lauf, Runner nötig |
 | VM pro Ticket | langlebig, interaktiv möglich | teuer, muss betrieben werden |
 
 **Secrets:** nur das Nötigste, nie im Repo, Tokens mit minimalen Rechten und ohne Merge-Recht.
@@ -312,13 +312,13 @@ Hier gibt es am meisten Spielraum für eigene Wege:
 
 ### B11 Code-Host-Anbindung
 
-**Aufgabe:** bringt Ergebnisse dorthin, wo Menschen reviewen: Branch, Commit, MR, Kommentar. MR-Kommentare werden als Feedback zurückgelesen.
+**Aufgabe:** bringt Ergebnisse dorthin, wo Menschen reviewen: Branch, Commit, PR, Kommentar. PR-Kommentare werden als Feedback zurückgelesen.
 
 | Option | Stärken | Schwächen |
 |---|---|---|
-| **Eigener schmaler Adapter über die GitLab-API** (Empfehlung) | wenige, klar definierte Operationen | etwas eigener Code |
-| `glab` CLI im Agenten mit Allowlist | schnell eingerichtet | der Agent hat mehr Spielraum |
-| GitLab-MCP für den Agenten | sehr flexibel | am wenigsten kontrollierbar |
+| **Eigener schmaler Adapter über die GitHub-API** (Empfehlung) | wenige, klar definierte Operationen | etwas eigener Code |
+| `gh` CLI im Agenten mit Allowlist | schnell eingerichtet | der Agent hat mehr Spielraum |
+| GitHub-MCP für den Agenten | sehr flexibel | am wenigsten kontrollierbar |
 
 **Regeln:** Der Adapter kann bewusst nicht mergen und nicht approven. Die Factory hat eine erkennbare Identität, etwa einen eigenen Token oder eine Kennzeichnung, damit B04 ihre eigenen Kommentare erkennt.
 
@@ -332,7 +332,7 @@ Hier gibt es am meisten Spielraum für eigene Wege:
 
 **Start:** `runs/metrics.jsonl` mit einer Zeile pro Runde, Transkripte unter `runs/<runId>/`. Transkripte kommen nicht ins Git, weil sie beliebige Inhalte enthalten können.
 
-**Harte Metriken:** Kosten, Turns, Dauer, Erfolg, Review-Schleifen, Eskalationen. **Weiche Metriken:** Änderungswünsche bis zum Merge, Anteil der MRs ohne Nacharbeit, meine eigene Bewertung der MR-Qualität.
+**Harte Metriken:** Kosten, Turns, Dauer, Erfolg, Review-Schleifen, Eskalationen. **Weiche Metriken:** Änderungswünsche bis zum Merge, Anteil der PRs ohne Nacharbeit, meine eigene Bewertung der PR-Qualität.
 
 **Lernziele:** welche Zahlen Routing und Skills wirklich verbessern.
 
@@ -340,10 +340,10 @@ Hier gibt es am meisten Spielraum für eigene Wege:
 
 **Aufgabe:** aus Läufen lernen, ohne die Factory zur Laufzeit zu verstellen.
 
-- **Loop A, pro Lauf:** Am Ende notiert der Agent, was die Arbeit erschwert hat, zum Beispiel fehlender Kontext, eine unklare Anforderung oder Werkzeugprobleme. Das landet im MR, den ich ohnehin lese.
-- **Loop B, regelmäßig:** sammeln → triage (Haiku) → analysieren (Opus) → höchstens 3 Tickets oder 1 MR. „Nichts gefunden“ ist der Normalfall (Lärmbudget).
+- **Loop A, pro Lauf:** Am Ende notiert der Agent, was die Arbeit erschwert hat, zum Beispiel fehlender Kontext, eine unklare Anforderung oder Werkzeugprobleme. Das landet im PR, den ich ohnehin lese.
+- **Loop B, regelmäßig:** sammeln → triage (Haiku) → analysieren (Opus) → höchstens 3 Tickets oder 1 PR. „Nichts gefunden“ ist der Normalfall (Lärmbudget).
 
-**Regel:** Skills, Routing und Workflows ändern sich nur per Ticket oder MR.
+**Regel:** Skills, Routing und Workflows ändern sich nur per Ticket oder PR.
 
 **Lernziele:** Feedback-Schleifen, Lärmbudget, warum kein Self-Tuning.
 
@@ -357,7 +357,7 @@ Jede Etappe endet mit etwas, das läuft.
 | 1 · Erster Skill | Der refine-Skill zerlegt ein Markdown-Ticket in Claude Code sauber in Sub-Tasks | B09, B02 (Format) |
 | 2 · Ohne Chat | `factory run refine PG-01` läuft als Skript, schreibt Sub-Tasks ins Ticket und loggt einen RunRecord | B07, B02, B10 (Worktree), B12 |
 | 3 · Gesteuert | Dispatcher und Workflow-Engine laufen; implement mit Review-Schleifen im Playground; Modell nach Schwierigkeit | B04, B05, B06, B08 |
-| 4 · GitLab | Die Factory öffnet MRs im Playground-Repo und arbeitet MR-Kommentare ein | B11, B10 (Container) |
+| 4 · GitHub | Die Factory öffnet PRs im Playground-Repo und arbeitet PR-Kommentare ein | B11, B10 (Container) |
 | 5 · Ohne Laptop | Ein Statuswechsel startet die Factory, ohne dass ich etwas tue; Locks verhindern Doppel-Läufe | B03, B06, B10 |
 | 6 · Lernen | Metriken werden ausgewertet, Loop A und Loop B laufen | B12, B13 |
 | 7 · Optional | Jira-Adapter, kleine Oberfläche, die Factory bearbeitet ihre eigenen Tickets | B02 und weitere |
@@ -378,7 +378,7 @@ Jede Entscheidung wird ein ADR, sobald sie getroffen ist.
 | 6 | Modell-Routing: Tabelle mit Eskalation oder Kaskade? | Etappe 3 |
 | 7 | Skills im Factory-Repo lassen oder eigenes Plugin-Repo? | Etappe 4 |
 | 8 | Trigger für Etappe 5: Polling oder Webhook-Dienst, und wo läuft er? | Etappe 5 |
-| 9 | Code-Host: Das Repo liegt auf GitHub. Die GitLab-Optionen in B03, B10 und B11 für GitHub neu bewerten, etwa GitHub Actions, `gh` und die GitHub-API | vor Etappe 4 |
+| 9 | Code-Host: GitHub ist entschieden, siehe [ADR-0002](adr/0002-github-als-code-host.md). Die Optionen in B03, B10 und B11 wurden für GitLab bewertet und müssen für GitHub neu bewertet werden, etwa GitHub Actions, `gh` und die GitHub-API; in B10 und B11 sind bisher nur die Namen angepasst | vor Etappe 4 |
 
 ## 8. Begriffe
 

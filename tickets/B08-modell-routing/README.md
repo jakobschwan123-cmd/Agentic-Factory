@@ -10,7 +10,7 @@ etappe: "3"
 
 Wählt für jeden Step Modell, Effort und Budget, abhängig von Step-Art, Schwierigkeit und Versuch.
 
-- **Architektur:** [ARCHITEKTUR.md, Abschnitt B08](../../docs/ARCHITEKTUR.md#b08-modell-routing-kosten)
+- **Architektur:** [ARCHITEKTUR.md, Abschnitt B08](../../docs/ARCHITEKTUR.md#b08-modell-routing--kosten)
 - **Verträge:** `ModelChoice`, `ChooseModel` in [SCHNITTSTELLEN.md](../../docs/SCHNITTSTELLEN.md)
 - **Hängt ab von:** B12, für die Auswertung
 
