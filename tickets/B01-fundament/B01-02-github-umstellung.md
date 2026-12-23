@@ -2,7 +2,7 @@
 id: B01-02
 title: Doku von GitLab auf GitHub umstellen
 type: chore
-status: in-progress
+status: review
 difficulty: 2
 mode: agent
 model: haiku
@@ -23,13 +23,14 @@ Die Doku entstand, als das Repo noch auf GitLab geplant war. Bis dieses Ticket e
 
 ## Akzeptanzkriterien
 
-- [ ] ADR-0002 „GitHub als Code-Host“ in `docs/adr/` angelegt
-- [ ] In allen Texten „MR“ durch „PR“ (Pull Request) ersetzt; das Ticket-Feld `mr` heißt `pr`, in der Vorlage, in `docs/TICKETS.md` und in allen Tickets
-- [ ] In `docs/SCHNITTSTELLEN.md` umbenannt: `openMergeRequest` → `openPullRequest`, `MergeRequestRef` → `PullRequestRef`, `MrComment` → `PrComment`, `mrId` → `prId`, Event-Typ `mr.commented` → `pr.commented`, Quelle `gitlab` → `github`
-- [ ] GitLab-Optionen in B03, B10 und B11 nur dort umbenannt, wo es eindeutig ist, zum Beispiel GitLab-Runner → GitHub-Actions-Runner; die inhaltliche Neubewertung bleibt bei den Spikes in B03 und B11
-- [ ] Übergangshinweis in `AGENTS.md` entfernt
-- [ ] Alle Links funktionieren, das Mermaid-Diagramm wird weiter angezeigt
+- [x] ADR-0002 „GitHub als Code-Host“ in `docs/adr/` angelegt
+- [x] In allen Texten „MR“ durch „PR“ (Pull Request) ersetzt; das Ticket-Feld `mr` heißt `pr`, in der Vorlage, in `docs/TICKETS.md` und in allen Tickets
+- [x] In `docs/SCHNITTSTELLEN.md` umbenannt: `openMergeRequest` → `openPullRequest`, `MergeRequestRef` → `PullRequestRef`, `MrComment` → `PrComment`, `mrId` → `prId`, Event-Typ `mr.commented` → `pr.commented`, Quelle `gitlab` → `github`
+- [x] GitLab-Optionen in B03, B10 und B11 nur dort umbenannt, wo es eindeutig ist, zum Beispiel GitLab-Runner → GitHub-Actions-Runner; die inhaltliche Neubewertung bleibt bei den Spikes in B03 und B11
+- [x] Übergangshinweis in `AGENTS.md` entfernt
+- [x] Alle Links funktionieren, das Mermaid-Diagramm wird weiter angezeigt
 
 ## Log
 
 - 2026-12-21 · angelegt. Gutes erstes Ticket, um den Ablauf Orchestrator → Subagent → PR → Review einmal komplett durchzuspielen.
+- 2026-12-23 · umgesetzt und geprüft, wartet auf Review durch Jakob. Umsetzung: Haiku 5.5 als Subagent. Plan, Auftrag, Review und Abschluss: Opus 5.6 als Orchestrator. Eine Nacharbeit: Entscheidung 9 und ADR-0002 sagen jetzt klar, dass die Optionen in B10 und B11 nur umbenannt und noch nicht neu bewertet sind; Ursache war eine ungenaue Vorgabe im Auftrag. Keine Eskalation. Zusätzlich sieben Abschnitts-Links an die Anker-Regel von GitHub angepasst.
