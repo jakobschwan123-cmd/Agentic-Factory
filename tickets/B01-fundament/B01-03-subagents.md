@@ -1,0 +1,44 @@
+---
+id: B01-03
+title: Subagents für Umsetzung und Review anlegen
+type: task
+status: ready
+difficulty: 2
+mode: pair
+model: opus
+depends_on: [B01-02]
+owner: ""
+pr: ""
+---
+
+# B01-03 · Subagents für Umsetzung und Review anlegen
+
+## Ziel
+
+Der Orchestrator delegiert an zwei feste Subagents, `implementer` und `reviewer`, statt jeden Auftrag samt Regeln neu zu schreiben.
+
+## Kontext
+
+Bei B01-02 standen alle Regeln im Auftrag, und die einzige Nacharbeit kam aus einer ungenauen Vorgabe. Feste Subagents bringen die Regeln ihrer Rolle mit. Im Auftrag steht dann nur noch, was am Ticket besonders ist. Siehe `docs/ARCHITEKTUR.md`, Abschnitt B01, und die Modelltabelle in `docs/TICKETS.md`.
+
+Entscheidungen von Jakob, 2026-12-23:
+
+- **Nach Rolle, nicht nach Modellstufe:** Jede Regel steht nur einmal. Der Orchestrator gibt das Modell beim Aufruf nach `difficulty` mit. Eskalation heißt: gleicher Agent, größeres Modell.
+- **Der Orchestrator committet:** Subagents lassen Änderungen im Arbeitsverzeichnis liegen. In die Historie kommt nur Geprüftes.
+- **Aufteilung im Pair:** Jakob schreibt die Prüfregeln des Reviewers, Claude das Gerüst und den Test. Deshalb `model: opus` trotz Schwierigkeit 2: Das Pair läuft in der Hauptsession.
+
+## Akzeptanzkriterien
+
+- [ ] `.claude/agents/implementer.md`: Standardmodell Haiku, bleibt im Scope, committet nicht, meldet Ergebnis und Unsicherheiten zurück
+- [ ] `.claude/agents/reviewer.md`: Standardmodell Sonnet, ohne Edit und Write, Prüfregeln von Jakob geschrieben
+- [ ] Test Reviewer: Er findet in einem Probe-Diff alle absichtlich eingebauten Fehler und gibt einen sauberen Diff frei
+- [ ] Test Implementer: Er erledigt einen Probeauftrag, ohne zu committen; das Modell lässt sich beim Aufruf überschreiben
+- [ ] `CLAUDE.md` und `docs/ARCHITEKTUR.md` beschreiben den Aufruf nach Rolle
+
+## Lernziel
+
+Wie Claude Code Subagents lädt, was ein Subagent beim Start weiß und was nicht, und wie ich meinen Qualitätsmaßstab so aufschreibe, dass ein Agent ihn anwenden kann.
+
+## Log
+
+- 2026-12-23 · angelegt, mit Jakob zugeschnitten
