@@ -8,10 +8,10 @@ etappe: "4"
 
 # B11 · Code-Host-Anbindung
 
-Bringt Ergebnisse dorthin, wo Menschen reviewen: Branch, Commit, MR und Kommentar. MR-Kommentare werden als Feedback zurückgelesen.
+Bringt Ergebnisse dorthin, wo Menschen reviewen: Branch, Commit, PR und Kommentar. PR-Kommentare werden als Feedback zurückgelesen.
 
 - **Architektur:** [ARCHITEKTUR.md, Abschnitt B11](../../docs/ARCHITEKTUR.md#b11-code-host-anbindung)
-- **Verträge:** `CodeHost`, `MergeRequestRef`, `MrComment` in [SCHNITTSTELLEN.md](../../docs/SCHNITTSTELLEN.md)
+- **Verträge:** `CodeHost`, `PullRequestRef`, `PrComment` in [SCHNITTSTELLEN.md](../../docs/SCHNITTSTELLEN.md)
 - **Hängt ab von:** B10
 
 ## Tickets
@@ -24,8 +24,8 @@ Bringt Ergebnisse dorthin, wo Menschen reviewen: Branch, Commit, MR und Kommenta
 
 Noch nicht angelegt. Wir machen gemeinsam Tickets mit Schwierigkeit, Modus und Modell daraus.
 
-- `CodeHost`-Port und GitLab-Adapter: Branch pushen, MR öffnen · Schwierigkeit 3 · pair
-- MR-Kommentare seit einem Zeitpunkt lesen · 2 · agent
+- `CodeHost`-Port und GitHub-Adapter: Branch pushen, PR öffnen · Schwierigkeit 3 · pair
+- PR-Kommentare seit einem Zeitpunkt lesen · 2 · agent
 - Eigene Kommentare erkennbar machen, über Identität oder Kennzeichnung · 2 · selbst
 - Token mit minimalen Rechten einrichten · 1 · selbst
 

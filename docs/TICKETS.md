@@ -1,6 +1,6 @@
 # Tickets: Format, Schwierigkeit, Modellwahl, Lernmodus
 
-Stand: 20.12.2026
+Stand: 23.12.2026
 
 Jedes Ticket ist eine Markdown-Datei mit Frontmatter. Daran erkennen Menschen und Agents, was zu tun ist, wie schwer es ist, welches Modell passt und wer den Code schreibt.
 
@@ -28,7 +28,7 @@ Jedes Ticket ist eine Markdown-Datei mit Frontmatter. Daran erkennen Menschen un
 | `model` | `haiku` · `sonnet` · `opus` | Vorschlag aus der Schwierigkeit, darf überschrieben werden |
 | `depends_on` | Liste von IDs | müssen vorher `done` sein |
 | `owner` | `jakob` · `agent:sonnet` · `factory` · … | wer gerade daran arbeitet |
-| `mr` | URL | sobald ein MR existiert |
+| `pr` | URL | sobald ein PR existiert |
 
 ## Status
 
@@ -40,7 +40,7 @@ Jedes Ticket ist eine Markdown-Datei mit Frontmatter. Daran erkennen Menschen un
 | `refine` | soll präzisiert und zerlegt werden | startet den Workflow refine |
 | `ready` | klar beschrieben, kann losgehen | wartet auf Freigabe |
 | `in-progress` | jemand arbeitet daran | mit `owner: factory` startet der Workflow implement |
-| `review` | MR ist offen | Kommentare starten den Workflow feedback |
+| `review` | PR ist offen | Kommentare starten den Workflow feedback |
 | `done` | gemergt | Loop A hält Learnings fest |
 | `blocked` | wartet auf etwas, Grund im Log | – |
 
@@ -74,14 +74,14 @@ Diese Status gelten für meine eigenen Tickets und später für die Tickets, die
 |---|---|---|---|
 | `selbst` | Jakob | erklärt, gibt Hinweise, reviewt; schreibt keinen Code | Kernstücke: Verträge, Dispatcher, Workflow-Schleifen |
 | `pair` | gemeinsam: Claude entwirft Gerüst und Tests, Jakob die Kernlogik, oder umgekehrt | Mentor | mittlere Teile, neue Technik |
-| `agent` | ein Agent, Modell nach Schwierigkeit | setzt um und erklärt im MR | Boilerplate, Wiederholtes, Doku |
+| `agent` | ein Agent, Modell nach Schwierigkeit | setzt um und erklärt im PR | Boilerplate, Wiederholtes, Doku |
 
-**Regel:** Auch bei `agent` muss ich danach erklären können, was passiert ist. Jeder MR enthält deshalb eine Erklärung und zwei bis drei Verständnisfragen. Ich beantworte sie kurz im MR, bevor ich merge.
+**Regel:** Auch bei `agent` muss ich danach erklären können, was passiert ist. Jeder PR enthält deshalb eine Erklärung und zwei bis drei Verständnisfragen. Ich beantworte sie kurz im PR, bevor ich merge.
 
 ## Definition of Done
 
 - Akzeptanzkriterien erfüllt, Tests grün
-- MR-Beschreibung mit Was · Warum · Wie getestet · Erklärung · Verständnisfragen
+- PR-Beschreibung mit Was · Warum · Wie getestet · Erklärung · Verständnisfragen
 - Ticket-Status und Log aktualisiert, `BOARD.md` aktualisiert
 - Wurde etwas entschieden, liegt ein ADR in `docs/adr/`
 - Von Jakob gemergt

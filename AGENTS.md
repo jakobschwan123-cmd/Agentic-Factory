@@ -4,8 +4,6 @@ Dieses Repo baut eine eigene AI Factory. Eigentümer ist Jakob Schwan. Neben dem
 
 **Zuerst lesen:** `README.md` → `BOARD.md` → `docs/TICKETS.md` → zu deinem Ticket den Abschnitt in `docs/ARCHITEKTUR.md` und die Verträge in `docs/SCHNITTSTELLEN.md`.
 
-**Hinweis bis B01-02 erledigt ist:** Das Repo liegt auf GitHub. Wo die Doku „MR“ sagt, ist ein Pull Request (PR) gemeint; das Ticket-Feld `mr` enthält dann die PR-URL.
-
 ## Ticket nehmen
 
 1. Nur Tickets mit `status: ready`.
@@ -14,7 +12,7 @@ Dieses Repo baut eine eigene AI Factory. Eigentümer ist Jakob Schwan. Neben dem
    - `pair`: nur, wenn Jakob in der Session mitarbeitet.
    - `selbst`: Du schreibst keinen Code. Du erklärst, gibst Hinweise und reviewst.
 3. Alle Tickets in `depends_on` müssen `done` sein.
-4. Belegen: Branch `B04-03-kurzname` anlegen, sofort einen Draft-MR „B04-03: Titel“ öffnen und im Ticket `status: in-progress`, `owner` und `mr` setzen. Ein offener MR heißt: Das Ticket ist belegt.
+4. Belegen: Branch `B04-03-kurzname` anlegen, sofort einen Draft-PR „B04-03: Titel“ öffnen und im Ticket `status: in-progress`, `owner` und `pr` setzen. Ein offener PR heißt: Das Ticket ist belegt.
 
 ## Während der Arbeit
 
@@ -26,7 +24,7 @@ Dieses Repo baut eine eigene AI Factory. Eigentümer ist Jakob Schwan. Neben dem
 
 ## Abschluss
 
-- MR-Beschreibung mit diesen Abschnitten: Was · Warum · Wie getestet · Erklärung für Jakob, ohne Vorwissen verständlich · 2–3 Verständnisfragen.
+- PR-Beschreibung mit diesen Abschnitten: Was · Warum · Wie getestet · Erklärung für Jakob, ohne Vorwissen verständlich · 2–3 Verständnisfragen.
 - Ticket: `status: review` und ein Log-Eintrag mit Datum, Ergebnis und verwendetem Modell.
 - `BOARD.md` aktualisieren.
 - Nie selbst mergen, nie approven, kein Force-Push auf `main`.
@@ -37,4 +35,4 @@ Nach `difficulty`, Tabelle in `docs/TICKETS.md`. Der Orchestrator delegiert Schw
 
 ## Sprache
 
-Doku, Tickets, Commits und MR-Texte auf Deutsch. Code und Bezeichner auf Englisch.
+Doku, Tickets, Commits und PR-Texte auf Deutsch. Code und Bezeichner auf Englisch.

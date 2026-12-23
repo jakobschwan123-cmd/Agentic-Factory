@@ -10,7 +10,7 @@ etappe: "0"
 
 Das Repo als gemeinsamer Arbeitsplatz für mich, andere Menschen und Agents: Ticket-System, Regeln, Entscheidungen. Zugleich Ebene 1 der Factory: Opus orchestriert in Claude Code, Subagents setzen nach Schwierigkeit um.
 
-- **Architektur:** [ARCHITEKTUR.md, Abschnitt B01](../../docs/ARCHITEKTUR.md#b01-fundament-projektsteuerung)
+- **Architektur:** [ARCHITEKTUR.md, Abschnitt B01](../../docs/ARCHITEKTUR.md#b01-fundament--projektsteuerung)
 - **Verträge:** Ticket-Format in [TICKETS.md](../../docs/TICKETS.md)
 - **Hängt ab von:** nichts
 
@@ -18,8 +18,8 @@ Das Repo als gemeinsamer Arbeitsplatz für mich, andere Menschen und Agents: Tic
 
 | Ticket | Titel | Status |
 |---|---|---|
-| [B01-01](B01-01-grundgeruest.md) | Grundgerüst aus Architektur, Ticket-System und Regeln anlegen | review |
-| [B01-02](B01-02-github-umstellung.md) | Doku von GitLab auf GitHub umstellen | ready |
+| [B01-01](B01-01-grundgeruest.md) | Grundgerüst aus Architektur, Ticket-System und Regeln anlegen | done |
+| [B01-02](B01-02-github-umstellung.md) | Doku von GitLab auf GitHub umstellen | review |
 
 ## Subtask-Ideen
 

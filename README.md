@@ -21,8 +21,8 @@ Etappe 0 · Fundament. Der aktuelle Stand steht immer in [BOARD.md](BOARD.md).
 ## Mitarbeiten, als Mensch oder Agent
 
 1. `BOARD.md` lesen und ein Ticket mit `status: ready` wählen.
-2. `AGENTS.md` befolgen: Branch anlegen, Draft-MR öffnen, Ticket belegen.
-3. Umsetzen und den MR zum Review stellen. Gemergt wird nur von mir.
+2. `AGENTS.md` befolgen: Branch anlegen, Draft-PR öffnen, Ticket belegen.
+3. Umsetzen und den PR zum Review stellen. Gemergt wird nur von mir.
 
 ## Grundsätze
 

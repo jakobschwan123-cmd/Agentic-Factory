@@ -1,6 +1,6 @@
 # Board
 
-Stand: 21.12.2026 · Aktuelle Etappe: **0 · Fundament**
+Stand: 23.12.2026 · Aktuelle Etappe: **0 · Fundament**
 
 Statuswerte wie in den Tickets: `backlog` · `refine` · `ready` · `in-progress` · `review` · `done` · `blocked` (siehe [docs/TICKETS.md](docs/TICKETS.md)).
 
@@ -12,7 +12,7 @@ Statuswerte wie in den Tickets: `backlog` · `refine` · `ready` · `in-progress
 | 1 | Erster Skill: refine im Chat | backlog |
 | 2 | Ohne Chat: refine als Skript mit Metriken | backlog |
 | 3 | Gesteuert: Dispatcher, Workflows, Modell-Routing | backlog |
-| 4 | GitLab: MRs und Feedback | backlog |
+| 4 | GitHub: PRs und Feedback | backlog |
 | 5 | Ohne Laptop: Trigger und Locks | backlog |
 | 6 | Lernen: Auswertung, Loop A und B | backlog |
 | 7 | Optional: Jira, Oberfläche, Factory baut Factory | backlog |
@@ -21,7 +21,7 @@ Statuswerte wie in den Tickets: `backlog` · `refine` · `ready` · `in-progress
 
 | ID | Baustein | Etappe | Status | Tickets fertig/gesamt |
 |---|---|---|---|---|
-| [B01](tickets/B01-fundament/README.md) | Fundament & Projektsteuerung | 0 | in-progress | 0/2 |
+| [B01](tickets/B01-fundament/README.md) | Fundament & Projektsteuerung | 0 | in-progress | 1/2 |
 | [B02](tickets/B02-tickets/README.md) | Ticket-Modell & Quellen | 1–2 | backlog | 0/0 |
 | [B03](tickets/B03-trigger/README.md) | Trigger & Events | 2, 5 | backlog | 0/0 |
 | [B04](tickets/B04-dispatcher/README.md) | Dispatcher | 3 | backlog | 0/0 |
@@ -39,13 +39,14 @@ Statuswerte wie in den Tickets: `backlog` · `refine` · `ready` · `in-progress
 
 | Ticket | Titel | Status | Schwierigkeit | Modus | Modell | Owner |
 |---|---|---|---|---|---|---|
-| [B01-01](tickets/B01-fundament/B01-01-grundgeruest.md) | Grundgerüst: Architektur, Ticket-System und Regeln anlegen | review | 5 | pair | opus | agent:opus |
-| [B01-02](tickets/B01-fundament/B01-02-github-umstellung.md) | Doku von GitLab auf GitHub umstellen | ready | 2 | agent | haiku | – |
+| [B01-01](tickets/B01-fundament/B01-01-grundgeruest.md) | Grundgerüst: Architektur, Ticket-System und Regeln anlegen | done | 5 | pair | opus | agent:opus |
+| [B01-02](tickets/B01-fundament/B01-02-github-umstellung.md) | Doku von GitLab auf GitHub umstellen | review | 2 | agent | haiku | agent:haiku |
 
-Nächster Schritt: B01-01 lesen und abnehmen, dann B01 gemeinsam weiter in Tickets zerlegen.
+Nächster Schritt: PR zu B01-02 reviewen und mergen, dann B01 gemeinsam weiter in Tickets zerlegen.
 
 ## Entscheidungen
 
 | ADR | Titel | Status |
 |---|---|---|
 | [0001](docs/adr/0001-tickets-als-markdown.md) | Tickets als Markdown-Dateien im Repo | vorgeschlagen |
+| [0002](docs/adr/0002-github-als-code-host.md) | GitHub als Code-Host | vorgeschlagen |

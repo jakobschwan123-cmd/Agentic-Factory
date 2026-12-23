@@ -10,7 +10,7 @@ etappe: "2, 6"
 
 Jede Agenten-Runde hinterlässt einen `RunRecord`, und die Konversation wird als Transkript aufbewahrt.
 
-- **Architektur:** [ARCHITEKTUR.md, Abschnitt B12](../../docs/ARCHITEKTUR.md#b12-beobachtung-metriken)
+- **Architektur:** [ARCHITEKTUR.md, Abschnitt B12](../../docs/ARCHITEKTUR.md#b12-beobachtung--metriken)
 - **Verträge:** `RunRecord`, `MetricsSink` in [SCHNITTSTELLEN.md](../../docs/SCHNITTSTELLEN.md)
 - **Hängt ab von:** B07
 

@@ -8,7 +8,7 @@ mode: agent         # selbst | pair | agent
 model: haiku        # haiku | sonnet | opus, Vorschlag aus difficulty
 depends_on: []
 owner: ""
-mr: ""
+pr: ""
 ---
 
 # B00-00 · Kurzer Titel

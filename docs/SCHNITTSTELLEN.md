@@ -1,6 +1,6 @@
 # Schnittstellen der Agent Factory
 
-Stand: 20.12.2026 · Entwurf v0.1
+Stand: 23.12.2026 · Entwurf v0.1
 
 Diese Typen sind die Verträge zwischen den Bausteinen. Wer einen Baustein baut, hält sich an sie. Wer sie ändern will, braucht ein Ticket und einen ADR. Sie sind ein Entwurf und werden im jeweiligen Baustein verfeinert. Code und Bezeichner sind englisch.
 
@@ -29,7 +29,7 @@ export type TicketStatus =
   | 'refine'       // soll zerlegt werden → Workflow refine
   | 'ready'        // beschrieben und zerlegt, wartet auf Freigabe
   | 'in-progress'  // in Arbeit; mit owner 'factory' → Workflow implement
-  | 'review'       // MR offen; Kommentare → Workflow feedback
+  | 'review'       // PR offen; Kommentare → Workflow feedback
   | 'done'
   | 'blocked';
 
@@ -70,10 +70,10 @@ export interface TicketSource {
 ```ts
 export interface FactoryEvent {
   id: string;                    // eindeutig → Idempotenz
-  source: 'cli' | 'poll' | 'gitlab' | 'jira' | 'schedule';
-  type: 'ticket.status_changed' | 'mr.commented' | 'schedule.tick' | 'manual.run';
+  source: 'cli' | 'poll' | 'github' | 'jira' | 'schedule';
+  type: 'ticket.status_changed' | 'pr.commented' | 'schedule.tick' | 'manual.run';
   ticketId?: string;
-  mrId?: string;
+  prId?: string;
   actor: string;                 // wer es ausgelöst hat → Loop-Prevention
   payload: Record<string, unknown>;
   occurredAt: string;            // ISO-Zeitstempel
@@ -111,7 +111,7 @@ export interface Step<I, O> {
 
 export interface WorkflowResult {
   status: 'succeeded' | 'failed' | 'needs-human';
-  summary: string;               // landet im Ticket oder im MR
+  summary: string;               // landet im Ticket oder im PR
   runs: RunRecord[];
 }
 
@@ -201,9 +201,9 @@ export interface WorkspaceProvider {
 ## B11 · Code-Host
 
 ```ts
-export interface MergeRequestRef { id: string; url: string }
+export interface PullRequestRef { id: string; url: string }
 
-export interface MrComment {
+export interface PrComment {
   id: string;
   author: string;
   body: string;
@@ -212,14 +212,14 @@ export interface MrComment {
 
 export interface CodeHost {
   push(ws: Workspace): Promise<void>;
-  openMergeRequest(input: {
+  openPullRequest(input: {
     branch: string;
     title: string;
     body: string;
     labels: string[];
-  }): Promise<MergeRequestRef>;
-  comment(mrId: string, markdown: string): Promise<void>;
-  listComments(mrId: string, since?: string): Promise<MrComment[]>;
+  }): Promise<PullRequestRef>;
+  comment(prId: string, markdown: string): Promise<void>;
+  listComments(prId: string, since?: string): Promise<PrComment[]>;
   // bewusst nicht vorhanden: merge(), approve()
 }
 ```
@@ -253,6 +253,6 @@ export interface MetricsSink {
 
 ## Regeln für diese Verträge
 
-- Der Kern (B04, B05) kennt nur diese Typen, nie Jira, GitLab oder das SDK direkt.
+- Der Kern (B04, B05) kennt nur diese Typen, nie Jira, GitHub oder das SDK direkt.
 - Neue Felder sind optional, damit bestehende Adapter weiterlaufen.
 - Jede Änderung braucht ein Ticket, einen ADR und eine Anpassung in dieser Datei.

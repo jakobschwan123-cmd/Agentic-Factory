@@ -10,7 +10,7 @@ etappe: "1"
 
 Das Fachwissen der Factory: wie refine, implement, review und feedback ablaufen, jeweils als `SKILL.md` mit klarer Ein- und Ausgabe.
 
-- **Architektur:** [ARCHITEKTUR.md, Abschnitt B09](../../docs/ARCHITEKTUR.md#b09-skills-agent-definitionen)
+- **Architektur:** [ARCHITEKTUR.md, Abschnitt B09](../../docs/ARCHITEKTUR.md#b09-skills--agent-definitionen)
 - **Verträge:** Ausgabeformat je Skill, zum Beispiel eine Liste von `SubtaskDraft` für refine, in [SCHNITTSTELLEN.md](../../docs/SCHNITTSTELLEN.md)
 - **Hängt ab von:** B01
 

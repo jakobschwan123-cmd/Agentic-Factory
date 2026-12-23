@@ -27,7 +27,7 @@ Noch nicht angelegt. Wir machen gemeinsam Tickets mit Schwierigkeit, Modus und M
 - git worktree pro Lauf, inklusive Aufräumen · Schwierigkeit 2 · pair
 - Secrets als Umgebungsvariablen, nie im Repo · 2 · selbst
 - DevContainer mit Node, Git und SDK (Etappe 4) · 3 · pair
-- Spike: GitLab-Runner für Etappe 5 · 3 · pair
+- Spike: GitHub-Actions-Runner für Etappe 5 · 3 · pair
 
 ## Verständnis-Check
 
