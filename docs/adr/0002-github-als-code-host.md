@@ -1,6 +1,6 @@
 # ADR-0002: GitHub als Code-Host
 
-Status: vorgeschlagen, angenommen mit dem Merge von B01-02 · Datum: 2026-12-23
+Status: angenommen mit B01-02 · Datum: 2026-12-23
 
 ## Kontext
 

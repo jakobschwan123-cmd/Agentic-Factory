@@ -2,7 +2,7 @@
 id: B01-02
 title: Doku von GitLab auf GitHub umstellen
 type: chore
-status: review
+status: done
 difficulty: 2
 mode: agent
 model: haiku
@@ -34,3 +34,4 @@ Die Doku entstand, als das Repo noch auf GitLab geplant war. Bis dieses Ticket e
 
 - 2026-12-21 · angelegt. Gutes erstes Ticket, um den Ablauf Orchestrator → Subagent → PR → Review einmal komplett durchzuspielen.
 - 2026-12-23 · umgesetzt und geprüft, wartet auf Review durch Jakob. Umsetzung: Haiku 5.5 als Subagent. Plan, Auftrag, Review und Abschluss: Opus 5.6 als Orchestrator. Eine Nacharbeit: Entscheidung 9 und ADR-0002 sagen jetzt klar, dass die Optionen in B10 und B11 nur umbenannt und noch nicht neu bewertet sind; Ursache war eine ungenaue Vorgabe im Auftrag. Keine Eskalation. Zusätzlich sieben Abschnitts-Links an die Anker-Regel von GitHub angepasst.
+- 2026-12-23 · von Jakob gemergt, Status auf done
