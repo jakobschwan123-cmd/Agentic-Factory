@@ -2,13 +2,13 @@
 id: B01-03
 title: Subagents für Umsetzung und Review anlegen
 type: task
-status: ready
+status: in-progress
 difficulty: 2
 mode: pair
 model: opus
 depends_on: [B01-02]
-owner: ""
-pr: ""
+owner: jakob
+pr: "https://github.com/jakobschwan123-cmd/Agentic-Factory/pull/2"
 ---
 
 # B01-03 · Subagents für Umsetzung und Review anlegen
