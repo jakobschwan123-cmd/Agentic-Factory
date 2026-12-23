@@ -2,13 +2,13 @@
 id: B01-02
 title: Doku von GitLab auf GitHub umstellen
 type: chore
-status: ready
+status: in-progress
 difficulty: 2
 mode: agent
 model: haiku
 depends_on: [B01-01]
-owner: ""
-mr: ""
+owner: agent:haiku
+mr: "https://github.com/jakobschwan123-cmd/Agentic-Factory/pull/1"
 ---
 
 # B01-02 · Doku von GitLab auf GitHub umstellen

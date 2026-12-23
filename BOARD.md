@@ -40,7 +40,7 @@ Statuswerte wie in den Tickets: `backlog` · `refine` · `ready` · `in-progress
 | Ticket | Titel | Status | Schwierigkeit | Modus | Modell | Owner |
 |---|---|---|---|---|---|---|
 | [B01-01](tickets/B01-fundament/B01-01-grundgeruest.md) | Grundgerüst: Architektur, Ticket-System und Regeln anlegen | done | 5 | pair | opus | agent:opus |
-| [B01-02](tickets/B01-fundament/B01-02-github-umstellung.md) | Doku von GitLab auf GitHub umstellen | ready | 2 | agent | haiku | – |
+| [B01-02](tickets/B01-fundament/B01-02-github-umstellung.md) | Doku von GitLab auf GitHub umstellen | in-progress | 2 | agent | haiku | agent:haiku |
 
 Nächster Schritt: B01-02 umsetzen und reviewen, dann B01 gemeinsam weiter in Tickets zerlegen.
 
