@@ -1,6 +1,6 @@
 # Board
 
-Stand: 23.12.2026 · Aktuelle Etappe: **0 · Fundament**
+Stand: 25.12.2026 · Aktuelle Etappe: **0 · Fundament**
 
 Statuswerte wie in den Tickets: `backlog` · `refine` · `ready` · `in-progress` · `review` · `done` · `blocked` (siehe [docs/TICKETS.md](docs/TICKETS.md)).
 
@@ -41,9 +41,9 @@ Statuswerte wie in den Tickets: `backlog` · `refine` · `ready` · `in-progress
 |---|---|---|---|---|---|---|
 | [B01-01](tickets/B01-fundament/B01-01-grundgeruest.md) | Grundgerüst: Architektur, Ticket-System und Regeln anlegen | done | 5 | pair | opus | agent:opus |
 | [B01-02](tickets/B01-fundament/B01-02-github-umstellung.md) | Doku von GitLab auf GitHub umstellen | done | 2 | agent | haiku | agent:haiku |
-| [B01-03](tickets/B01-fundament/B01-03-subagents.md) | Subagents für Umsetzung und Review anlegen | in-progress | 2 | pair | opus | jakob |
+| [B01-03](tickets/B01-fundament/B01-03-subagents.md) | Subagents für Umsetzung und Review anlegen | review | 2 | pair | opus | jakob |
 
-Nächster Schritt: B01-03 im Pair umsetzen, dann B01 gemeinsam weiter in Tickets zerlegen.
+Nächster Schritt: Jakob prüft und merged den PR zu B01-03, dann B01 gemeinsam weiter in Tickets zerlegen.
 
 ## Entscheidungen
 
