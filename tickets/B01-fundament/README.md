@@ -19,14 +19,14 @@ Das Repo als gemeinsamer Arbeitsplatz für mich, andere Menschen und Agents: Tic
 | Ticket | Titel | Status |
 |---|---|---|
 | [B01-01](B01-01-grundgeruest.md) | Grundgerüst aus Architektur, Ticket-System und Regeln anlegen | done |
-| [B01-02](B01-02-github-umstellung.md) | Doku von GitLab auf GitHub umstellen | review |
+| [B01-02](B01-02-github-umstellung.md) | Doku von GitLab auf GitHub umstellen | done |
+| [B01-03](B01-03-subagents.md) | Subagents für Umsetzung und Review anlegen | review |
 
 ## Subtask-Ideen
 
 Noch nicht angelegt. Wir machen gemeinsam Tickets mit Schwierigkeit, Modus und Modell daraus.
 
 - TypeScript-Setup: Node-Version, `tsconfig`, Test-Runner, Linter · Schwierigkeit 1 · agent
-- Subagents je Modellstufe in `.claude/agents/` (Haiku, Sonnet, Opus als Reviewer) · 2 · pair
 - Skript, das `BOARD.md` aus dem Ticket-Frontmatter erzeugt · 2 · agent
 - Playground-Repo `agent-factory-playground` mit kleiner Coupon-Logik und Tests; das Repo lege ich an · 2 · agent
 - API-Zugang und Kostenrahmen klären: eigener API-Key, Budget · organisatorisch · selbst

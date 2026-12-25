@@ -1,6 +1,6 @@
 # ADR-0001: Tickets als Markdown-Dateien im Repo
 
-Status: vorgeschlagen, angenommen mit dem Merge von B01-01 · Datum: 2026-12-20
+Status: angenommen mit B01-01 · Datum: 2026-12-20
 
 ## Kontext
 

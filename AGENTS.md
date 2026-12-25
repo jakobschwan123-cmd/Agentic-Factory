@@ -35,4 +35,4 @@ Nach `difficulty`, Tabelle in `docs/TICKETS.md`. Der Orchestrator delegiert Schw
 
 ## Sprache
 
-Doku, Tickets, Commits und PR-Texte auf Deutsch. Code und Bezeichner auf Englisch.
+Doku, Tickets, Commits und PR-Texte auf Deutsch. Code und Bezeichner auf Englisch, Kommentare und Testnamen dürfen deutsch sein.
