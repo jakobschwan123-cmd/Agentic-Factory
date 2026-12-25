@@ -2,7 +2,7 @@
 id: B01-03
 title: Subagents für Umsetzung und Review anlegen
 type: task
-status: review
+status: done
 difficulty: 2
 mode: pair
 model: opus
@@ -46,3 +46,4 @@ Wie Claude Code Subagents lädt, was ein Subagent beim Start weiß und was nicht
 - 2026-12-23 · Aufteilung angepasst: Jakob hat vier Review-Fälle entschieden (Scope, Tests, Kleinigkeiten, Ticketfehler), Opus 5.6 hat daraus die Prüfregeln formuliert. Neu ist das dritte Urteil `Ticket klären`.
 - 2026-12-23 · Test in Wegwerf-Kopien des Repos mit einem Probe-Ticket. Reviewer (Sonnet 5.6): fehlerhafter Diff `zurück` mit allen eingebauten Fehlern, sauberer Diff `freigegeben`, widersprüchliches Ticket `Ticket klären`. Implementer: einmal Haiku 5.5 als Standard, einmal Sonnet 5.6 beim Aufruf; beide erfüllen das Ticket und committen nichts. Der erste Reviewer-Durchlauf war ungültig, weil die Session noch die alte Fassung von `reviewer.md` geladen hatte.
 - 2026-12-25 · Jakob hat die Prüfregeln abgenommen. Kriterium zu `AGENTS.md` ergänzt: Im Test war derselbe deutsche Kommentar einmal ein Befund und einmal nur ein Hinweis, weil dort nichts zu Kommentaren stand. Mit dieser Ergänzung lief der Reviewer nicht noch einmal. Bereit zum Review, Modell in der Hauptsession: Opus 5.6.
+- 2026-12-25 · von Jakob gemergt, Status auf done
