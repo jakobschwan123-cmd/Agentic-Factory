@@ -2,13 +2,13 @@
 id: B01-04
 title: Git- und GitHub-Befehle für Agents sperren
 type: task
-status: ready
+status: in-progress
 difficulty: 3
 mode: pair
 model: opus
 depends_on: [B01-03]
-owner: ""
-pr: ""
+owner: jakob
+pr: "https://github.com/jakobschwan123-cmd/Agentic-Factory/pull/3"
 ---
 
 # B01-04 · Git- und GitHub-Befehle für Agents sperren

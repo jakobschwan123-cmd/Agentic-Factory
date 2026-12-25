@@ -21,7 +21,7 @@ Das Repo als gemeinsamer Arbeitsplatz für mich, andere Menschen und Agents: Tic
 | [B01-01](B01-01-grundgeruest.md) | Grundgerüst aus Architektur, Ticket-System und Regeln anlegen | done |
 | [B01-02](B01-02-github-umstellung.md) | Doku von GitLab auf GitHub umstellen | done |
 | [B01-03](B01-03-subagents.md) | Subagents für Umsetzung und Review anlegen | done |
-| [B01-04](B01-04-sperren.md) | Git- und GitHub-Befehle für Agents sperren | ready |
+| [B01-04](B01-04-sperren.md) | Git- und GitHub-Befehle für Agents sperren | in-progress |
 | [B01-05](B01-05-playground-repo.md) | Playground-Repo mit Coupon-Kern anlegen | blocked |
 
 ## Subtask-Ideen

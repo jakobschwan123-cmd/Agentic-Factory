@@ -42,7 +42,7 @@ Statuswerte wie in den Tickets: `backlog` · `refine` · `ready` · `in-progress
 | [B01-01](tickets/B01-fundament/B01-01-grundgeruest.md) | Grundgerüst: Architektur, Ticket-System und Regeln anlegen | done | 5 | pair | opus | agent:opus |
 | [B01-02](tickets/B01-fundament/B01-02-github-umstellung.md) | Doku von GitLab auf GitHub umstellen | done | 2 | agent | haiku | agent:haiku |
 | [B01-03](tickets/B01-fundament/B01-03-subagents.md) | Subagents für Umsetzung und Review anlegen | done | 2 | pair | opus | jakob |
-| [B01-04](tickets/B01-fundament/B01-04-sperren.md) | Git- und GitHub-Befehle für Agents sperren | ready | 3 | pair | opus | |
+| [B01-04](tickets/B01-fundament/B01-04-sperren.md) | Git- und GitHub-Befehle für Agents sperren | in-progress | 3 | pair | opus | jakob |
 | [B01-05](tickets/B01-fundament/B01-05-playground-repo.md) | Playground-Repo mit Coupon-Kern anlegen | blocked | 2 | agent | haiku | |
 
 Nächster Schritt: B01-04 im Pair umsetzen. Parallel legt Jakob das leere Repo `agent-factory-playground` für B01-05 an.
